@@ -44,6 +44,11 @@
 - **Cap Noisy Output**: Filter or tail verbose command logs (e.g., `| Select-Object -Last 80`) so terminal output does not flood context.
 - **Local Scope**: Match existing codebase patterns; avoid drive-by refactors of unrelated files.
 
+## Coding Hygiene
+- **Reuse before creating**: Always search `videotrans/util/`, `videotrans/configure/constants.py`, `videotrans/configure/excepts.py`, `videotrans/configure/_default_params.py`, and base classes (`BaseTTS`, `BaseTask`, etc.) before defining a new helper, constant, exception, or UI component.
+- **No noisy comments**: Do not add comments that merely restate obvious code; only comment non-obvious *why* (edge cases, workarounds, invariants). Never leave commented-out dead code behind.
+- **No duplicate logic**: Extract or reuse shared helpers rather than copy-pasting blocks across providers or UI forms.
+
 ## On-Demand Reference Docs (Do Not Preload)
 - `docs/architecture.md` — Detailed 9-stage design (written ~v4.13; note v4.21 split stages into `videotrans/task/_stage_*.py` and moved constants to `videotrans/configure/constants.py`).
 - `docs/dev_extend_en.md` — Step-by-step guide for adding ASR / Translator / TTS channels.
