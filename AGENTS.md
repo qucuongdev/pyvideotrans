@@ -49,6 +49,13 @@
 - **No noisy comments**: Do not add comments that merely restate obvious code; only comment non-obvious *why* (edge cases, workarounds, invariants). Never leave commented-out dead code behind.
 - **No duplicate logic**: Extract or reuse shared helpers rather than copy-pasting blocks across providers or UI forms.
 
+## Workflow & Collaboration Guardrails
+- **Plan before large edits**: For tasks touching 3+ files, adding dependencies, or changing architecture/packaging, present a brief plan (files to touch + verification) and wait for confirmation before editing.
+- **Verify external APIs**: Before using a newly added or unfamiliar library/SDK, inspect its installed version, signatures, or current docs instead of guessing parameters.
+- **Protect environment & bandwidth**: Never run full `uv sync` or install heavy dependencies (e.g. CUDA PyTorch) without asking first.
+- **Git hygiene**: Keep `main` clean for `upstream` sync; develop on `custom` or `feat/<name>` branches and suggest committing after each verified milestone.
+- **Verify before claiming done**: Run targeted `pytest` and `ruff check` on changed files before reporting completion (or explicitly state if verification could not run due to missing `.venv`).
+
 ## On-Demand Reference Docs (Do Not Preload)
 - `docs/architecture.md` — Detailed 9-stage design (written ~v4.13; note v4.21 split stages into `videotrans/task/_stage_*.py` and moved constants to `videotrans/configure/constants.py`).
 - `docs/dev_extend_en.md` — Step-by-step guide for adding ASR / Translator / TTS channels.
